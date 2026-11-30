@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>What's in My Fridge?</title>
+</head>
+<body>
+    <h1>What's in My Fridge?</h1>
+    <form method="post" action="/">
+        <label for="ingredient">Ingredient:</label>
+        <input id="ingredient" name="ingredient" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>My pantry</h2>
+    <ul>
+    {% for item in pantry %}
+        <li>{{ item.user_label }}
+            <form method="post" action="/" style="display: inline;">
+                <button name="remove" value="{{ item.normalized_name }}">Remove</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+    <form action="/recipes">
+        <button type="submit">Find recipes</button>
+    </form>
+
+    {% if message %}<p>{{ message }}</p>{% endif %}
+    {% if results %}
+    <h2>Recipes</h2>
+    {% for recipe in results %}
+        <h3>{{ recipe.title }}</h3>
+        <p>Missing {{ recipe.missing|length }} ingredients: {{ recipe.missing|join(', ') or 'None' }}</p>
+    {% endfor %}
+    <p>Data from <a href="https://www.themealdb.com/">TheMealDB</a>.</p>
+    {% endif %}
+</body>
+</html>
