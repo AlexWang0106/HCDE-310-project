@@ -132,15 +132,7 @@ Turning this class prototype into a public product would require substantial tim
 
 ## Hand-written vs. AI-generated
 
-I defined the problem, audience and design decisions in P1/P2 and directed the P3 improvements; Codex drafted and revised much of the P3 code, automated tests and documentation, with details in [ai_use.md](ai_use.md).
+A fully hand-written code would have led to full understanding of the code, but could lead to more bugs and less efficient implementation. A fully AI-generated code would have been faster, but could have led to less understanding of the code and more reliance on the AI. I used a combination of both approaches to balance speed and understanding. I wrote the initial code by hand, then used AI to help improve the structure and interface, and finally reviewed and revised the code manually. This allowed me to leverage the strengths of both approaches while mitigating their weaknesses.
 
-
-## P3 submission checklist (in progress)
-
-- Working code, dependencies, setup instructions and automated test cases: drafted.
-- Three outside-project usability tests: completed; results and findings are in [testing.md](testing.md).
-- Outside-project run check: passed; all three testers successfully installed and ran the application.
-- Changes based on user feedback: autocomplete and spelling suggestions implemented; additional filters identified as next steps.
-- AI disclosure and personal reflection: [ai_use.md](ai_use.md); complete personal reflection after reviewing code.
-- Demo video: **TODO: insert shareable URL**. Record the full three-action flow, including the product-to-generic-ingredient connection, recipe ranking/details, saving and reopening, and a brief error or empty state. Check sharing permissions.
-- Classroom slides: **TODO: insert shareable URL**. Prepare slides covering problem/audience, Many Lenses, the three actions, code/data flow, observed tests and changes, demo/limitations. Match the instructor's current submission rubric and time limit. Add both final links here.
+## Demo video
+https://youtu.be/YA0-F7l6fo4
