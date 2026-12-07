@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}What's in My Fridge?{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><a class="brand" href="{{ url_for('fridge.home') }}">What's in My Fridge?</a>
+    <nav><a href="{{ url_for('fridge.home') }}">My pantry</a><a href="{{ url_for('fridge.recipes') }}">Recipes</a><a href="{{ url_for('fridge.favorites') }}">Favorites</a></nav>
+  </header>
+  <main>
+    {% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Recipe data: <a href="https://www.themealdb.com/">TheMealDB</a> · Product data: <a href="https://world.openfoodfacts.org/">Open Food Facts</a>. Ingredient name matches do not verify quantities or dietary safety.</footer>
+  <script>
+    document.querySelectorAll("form[data-loading]").forEach(form => form.addEventListener("submit", () => {
+      form.querySelector("[role=status]").textContent = "Searching… please wait.";
+    }));
+  </script>
+</body>
+</html>

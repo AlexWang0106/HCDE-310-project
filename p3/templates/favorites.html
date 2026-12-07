@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">Saved recipes</p><h1>Your favorites</h1>
+<section class="panel"><ul class="items">
+{% for item in favorites %}
+<li><a href="{{ url_for('fridge.recipe', meal_id=item.meal_id) }}">{{ item.title }}</a>
+  <form method="post" action="{{ url_for('fridge.remove_favorite') }}"><input type="hidden" name="meal_id" value="{{ item.meal_id }}"><button class="secondary" aria-label="Remove {{ item.title }}">Remove</button></form></li>
+{% else %}<li>No favorites yet. <a href="{{ url_for('fridge.recipes') }}">Find a recipe</a> to save.</li>{% endfor %}
+</ul></section>
+{% endblock %}

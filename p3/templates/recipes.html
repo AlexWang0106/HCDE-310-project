@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">02 / Recommendations</p>
+<h1>What can you cook?</h1>
+<p>Searching with up to three pantry items: {{ names|join(', ') }}. Comparing up to eight candidate recipes against your entire pantry.</p>
+<p>Ranked by fewest missing ingredients, then highest coverage. Common equivalent ingredient names count as the same food.</p>
+<a href="{{ url_for('fridge.home') }}">← Edit pantry</a> · <a href="{{ url_for('fridge.recipes') }}">Try again</a>
+<div class="cards">
+{% for result in results %}
+  <article class="panel card">
+    {% if result.meal.strMealThumb %}<img src="{{ result.meal.strMealThumb }}" alt="" loading="lazy">{% endif %}
+    <h2>{{ result.meal.strMeal }}</h2>
+    {% if result.total %}<p class="tag">{{ result.matched|length }}/{{ result.total }} available · {{ (result.coverage * 100)|round|int }}%</p>
+    <p><strong>Missing:</strong> {{ result.missing|map(attribute='name')|join(', ') or 'None' }}</p>
+    <p><strong>Have:</strong> {% for item in result.matched %}{{ item.name }}{% if item.matched_as %} (as {{ item.matched_as }}){% endif %}{{ ', ' if not loop.last }}{% else %}None{% endfor %}</p>
+    {% else %}<p>Ingredient coverage unavailable.</p>{% endif %}
+    <a class="button" href="{{ url_for('fridge.recipe', meal_id=result.meal.idMeal) }}">View recipe →</a>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

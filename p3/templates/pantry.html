@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% macro ingredient_input(id, value, options, placeholder, button) %}
+  <div class="ingredient-picker" data-suggest-url="{{ url_for('fridge.ingredient_suggestions') }}">
+    <div class="row"><input id="{{ id }}" name="ingredient" value="{{ value }}" placeholder="{{ placeholder }}" maxlength="100" autocomplete="off" aria-describedby="{{ id }}-suggestions" required><button>{{ button }}</button></div>
+    <div id="{{ id }}-suggestions" class="suggestions" role="group" aria-label="Ingredient suggestions" {% if not options %}hidden{% endif %}>
+      {% for option in options %}<button type="button" class="suggestion">{{ option }}</button>{% endfor %}
+    </div>
+    <small class="suggestion-status" role="status"></small>
+  </div>
+{% endmacro %}
+{% block content %}
+<p class="eyebrow">01 / Your ingredients</p>
+<h1>Cook with what you have.</h1>
+<p>Build your pantry, then see which recipes need the fewest extras.</p>
+<section class="panel">
+  <h2>My pantry <span class="tag">{{ pantry|length }} items</span></h2>
+  <form method="post" action="{{ url_for('fridge.add_item') }}" data-loading>
+    <label for="ingredient">Ingredient or food product</label>
+    {{ ingredient_input('ingredient', ingredient, suggestions, 'e.g. chicken breast, instant noodles, Barilla Penne', 'Add or identify') }}
+    <small>Choose an ingredient suggestion, or enter any food or brand name to look it up online.</small>
+    <span role="status"></span>
+  </form>
+  {% if products %}
+  <div class="food-matches">
+    <h3>Food matches</h3>
+    <p>Choose the product you have and confirm the ingredient to use in recipe matching. Results from Open Food Facts.</p>
+    {% for product in products %}
+    <article class="product">
+      <h3>{{ product.product_name }}</h3><p>{{ product.brands or 'Brand not listed' }}</p>
+      <form method="post" action="{{ url_for('fridge.add_item') }}">
+        <input type="hidden" name="product_token" value="{{ product.token }}">
+        <label for="generic-{{ loop.index }}">Ingredient to add</label>
+        <div class="row">
+          <select id="generic-{{ loop.index }}" name="ingredient" required>
+            {% for option in product.options %}<option value="{{ option }}">{{ option }}</option>{% endfor %}
+          </select>
+          <button>Add to pantry</button>
+        </div>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <ul class="items">
+    {% for item in pantry %}
+    <li><div>{{ item.user_label }}{% if item.product_name %}<small>{{ item.product_name }} · {{ item.brands or 'Brand not listed' }}</small>{% endif %}</div>
+      <form method="post" action="{{ url_for('fridge.remove_item') }}"><input type="hidden" name="id" value="{{ item.id }}"><button class="secondary" aria-label="Remove {{ item.user_label }}">Remove</button></form></li>
+    {% else %}<li>Your pantry is empty. Add your first ingredient!</li>{% endfor %}
+  </ul>
+  <form action="{{ url_for('fridge.recipes') }}" data-loading>
+    <button {% if not pantry %}disabled{% endif %}>Find recipes →</button>
+    <span role="status"></span>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='ingredients.js') }}" data-catalog-url="{{ url_for('fridge.refresh_ingredients') }}" defer></script>
+{% endblock %}

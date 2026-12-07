@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">03 / Recipe details</p>
+<a href="{{ url_for('fridge.recipes') }}">← Recommendations</a>
+<h1>{{ result.meal.strMeal }}</h1>
+<p>{{ result.meal.strCategory or 'Category unavailable' }} · {% if result.total %}{{ result.matched|length }}/{{ result.total }} ingredients available{% else %}Coverage unavailable{% endif %}</p>
+<div class="columns">
+<section class="panel">
+  {% if result.meal.strMealThumb %}<img class="hero" src="{{ result.meal.strMealThumb }}" alt="{{ result.meal.strMeal }}">{% endif %}
+  {% if saved %}<p>✓ Saved to favorites.</p><a href="{{ url_for('fridge.favorites') }}">Open favorites</a>
+  {% else %}<form method="post" action="{{ url_for('fridge.add_favorite') }}"><input type="hidden" name="meal_id" value="{{ result.meal.idMeal }}"><button>Save recipe</button></form>{% endif %}
+</section>
+<section class="panel">
+  <h2>✓ Ingredients you have</h2>
+  <ul>{% for item in result.matched %}<li>{{ item.measure or 'Amount not listed' }} · {{ item.name }}
+  {% if item.matched_as %}<small>Matched with your {{ item.matched_as }}</small>{% endif %}
+  {% if item.pantry_item.product_name %}<small>Selected product: {{ item.pantry_item.product_name }} ({{ item.pantry_item.brands or 'Brand not listed' }})</small>{% endif %}</li>{% else %}<li>No confirmed matches.</li>{% endfor %}</ul>
+  <h2>Ingredients to get</h2>
+  <ul>{% for item in result.missing %}<li>{{ item.measure or 'Amount not listed' }} · {{ item.name }}</li>{% else %}<li>{{ 'None' if result.total else 'Ingredient data unavailable.' }}</li>{% endfor %}</ul>
+</section>
+</div>
+<section class="panel"><h2>Instructions</h2><p class="instructions">{{ result.meal.strInstructions or 'Instructions unavailable.' }}</p></section>
+{% endblock %}
